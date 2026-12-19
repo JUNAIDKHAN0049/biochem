@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLE by pmdc Junaid — Biochemistry MCQ Bank</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --border: #dbe3ee;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #10b981;
+      --bad-bg: #fef2f2;
+      --bad-bd: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #1e3a8a);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 16px; }
+    header .wrap {
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .sub { font-size: 0.9rem; opacity: .92; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+      flex-shrink: 0;
+    }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    select, input, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #1e293b; }
+    .batches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      max-height: 120px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .batch-btn {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      background: #e2e8f0;
+      color: #0f172a;
+      border-radius: 6px;
+    }
+    .batch-btn:hover { background: #cbd5e1; }
+    .batch-btn.active { background: var(--primary); color: #fff; }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .q-text { font-size: 1.03rem; font-weight: 600; margin-bottom: 12px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      text-align: left;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
+    .opt:disabled { cursor: default; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-bd); color: #065f46; }
+    .opt.wrong { background: var(--bad-bg); border-color: var(--bad-bd); color: #991b1b; }
+    .exp {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: var(--ok-bd); background: var(--ok-bg); }
+    .exp.bad { border-left-color: var(--bad-bd); background: var(--bad-bg); }
+    .pager { display: flex; justify-content: space-between; gap: 10px; margin: 20px 0 40px; }
+    @media (max-width: 520px) {
+      h1 { font-size: 1.1rem; }
+      .avatar { width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <img src="data:image/jpeg;base64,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" alt="Junaid" class="avatar" />
+        <div>
+          <h1>NLE by pmdc Junaid</h1>
+          <div class="sub" id="headerSub">Biochemistry • Max 1,000 MCQs • 30 MCQs / Batch</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill" id="statAnswered">Answered: 0 / 1000</div>
+        <div class="pill" id="statScore">Score: 0</div>
+        <div class="pill" id="statBatch">Batch: 1 / 34</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls">
+      <select id="topicFilter"><option value="ALL">All Topics</option></select>
+      <input id="searchInput" type="search" placeholder="Search keyword (e.g. Km, PFK-1, OTC, DNA)..." />
+      <button class="secondary" id="resetBatchBtn" type="button">Reset Current Batch</button>
+      <button class="secondary" id="resetAllBtn" type="button">Reset All Progress</button>
+    </section>
+
+    <div class="batches" id="batchBar"></div>
+    <div id="questionsContainer"></div>
+
+    <div class="pager">
+      <button id="prevBtn" type="button">Previous Batch</button>
+      <button id="nextBtn" type="button">Next Batch</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const SUBJECT = "Biochemistry";
+      const MAX_MCQS = 1000;
+      const BATCH_SIZE = 30;
+      const TOTAL_BATCHES = Math.ceil(MAX_MCQS / BATCH_SIZE);
+      const STORAGE_KEY = "nle_pmdc_junaid_biochemistry_v1";
+
+      const BIOCHEMISTRY_BANK = [
+        {
+          topic: "Enzymes",
+          stem: "A competitive inhibitor is added to an enzyme-catalyzed reaction. How does it affect apparent Km and Vmax?",
+          options: ["Decreases Vmax, unchanged Km", "Increases apparent Km, Vmax unchanged", "Decreases both Km and Vmax", "No effect on either"],
+          answer: 1,
+          explainRight: "Correct: Competitive inhibitors raise apparent Km while Vmax remains achievable.",
+          explainWrong: "Incorrect: Lowered Vmax with unchanged Km indicates non-competitive inhibition."
+        },
+        {
+          topic: "Glycolysis",
+          stem: "Which enzyme catalyzes the rate-limiting step of glycolysis and is inhibited by ATP and citrate?",
+          options: ["Hexokinase", "Phosphofructokinase-1 (PFK-1)", "Aldolase", "Lactate dehydrogenase"],
+          answer: 1,
+          explainRight: "Correct: PFK-1 is the main pacemaker of glycolysis.",
+          explainWrong: "Incorrect: Hexokinase is inhibited by G6P; PFK-1 is the key regulated step."
+        },
+        {
+          topic: "Lipids",
+          stem: "Fasting hypoketotic hypoglycemia with elevated acylcarnitines points to which defect?",
+          options: ["Gout", "Carnitine shuttle / beta-oxidation defect", "Cushing syndrome", "Wilson disease"],
+          answer: 1,
+          explainRight: "Correct: Impaired fatty acid oxidation prevents ketone production during fasting.",
+          explainWrong: "Incorrect: Defective beta-oxidation causes hypoketotic hypoglycemia."
+        },
+        {
+          topic: "Urea Cycle",
+          stem: "Hyperammonemia with elevated orotic acid and low BUN classically indicates:",
+          options: ["OTC deficiency", "PKU", "Alkaptonuria", "Tay-Sachs disease"],
+          answer: 0,
+          explainRight: "Correct: Excess carbamoyl phosphate in OTC deficiency enters pyrimidine synthesis.",
+          explainWrong: "Incorrect: OTC deficiency is the classic urea cycle defect with high orotic acid."
+        },
+        {
+          topic: "Vitamins",
+          stem: "Wernicke encephalopathy with ataxia, confusion, and ophthalmoplegia is due to deficiency of:",
+          options: ["Vitamin C", "Vitamin B1 (Thiamine)", "Vitamin D", "Biotin"],
+          answer: 1,
+          explainRight: "Correct: Thiamine deficiency impairs PDH, alpha-KGDH, and transketolase.",
+          explainWrong: "Incorrect: Vitamin B1 (thiamine) deficiency causes Wernicke encephalopathy."
+        },
+        {
+          topic: "Molecular",
+          stem: "Which enzyme synthesizes short RNA primers required for lagging-strand DNA synthesis?",
+          options: ["Helicase", "Primase", "Ligase", "Gyrase"],
+          answer: 1,
+          explainRight: "Correct: Primase lays down RNA primers for DNA polymerase extension.",
+          explainWrong: "Incorrect: Primase synthesizes RNA primers."
+        },
+        {
+          topic: "ETC",
+          stem: "Which complex of the mitochondrial electron transport chain does NOT pump protons?",
+          options: ["Complex I", "Complex II (succinate dehydrogenase)", "Complex III", "Complex IV"],
+          answer: 1,
+          explainRight: "Correct: Complex II oxidizes succinate without pumping protons.",
+          explainWrong: "Incorrect: Complex II lacks proton-pumping activity."
+        },
+        {
+          topic: "Glycogen",
+          stem: "Von Gierke disease is caused by deficiency of:",
+          options: ["Glucose-6-phosphatase", "Maltase", "Myophosphorylase", "Branching enzyme"],
+          answer: 0,
+          explainRight: "Correct: Loss of glucose-6-phosphatase causes severe fasting hypoglycemia and hepatomegaly.",
+          explainWrong: "Incorrect: Von Gierke is glucose-6-phosphatase deficiency."
+        },
+        {
+          topic: "Lipids",
+          stem: "Which lipoprotein mediates reverse cholesterol transport back to the liver?",
+          options: ["LDL", "HDL", "Chylomicron", "IDL"],
+          answer: 1,
+          explainRight: "Correct: HDL extracts peripheral cholesterol and returns it to the liver.",
+          explainWrong: "Incorrect: HDL mediates reverse cholesterol transport."
+        },
+        {
+          topic: "Proteins",
+          stem: "Which amino acid substitution causes sickling of hemoglobin S?",
+          options: ["Glu6Val", "Val6Glu", "Lys6Glu", "His8Tyr"],
+          answer: 0,
+          explainRight: "Correct: Glu6Val on the beta-globin chain creates the hydrophobic patch.",
+          explainWrong: "Incorrect: HbS mutation is Glu6Val."
+        },
+        {
+          topic: "Enzymes",
+          stem: "Non-competitive inhibition on a Lineweaver-Burk plot produces:",
+          options: ["Same y-intercept", "Higher y-intercept, same x-intercept", "Lower slope", "Parallel shift"],
+          answer: 1,
+          explainRight: "Correct: Lower Vmax raises 1/Vmax while Km is unchanged.",
+          explainWrong: "Incorrect: Non-competitive inhibitors raise the y-intercept."
+        },
+        {
+          topic: "Purines",
+          stem: "Lesch-Nyhan syndrome results from deficiency of:",
+          options: ["ADA", "HGPRT", "Xanthine oxidase", "PRPP amidotransferase"],
+          answer: 1,
+          explainRight: "Correct: HGPRT deficiency impairs purine salvage and raises uric acid.",
+          explainWrong: "Incorrect: Lesch-Nyhan is HGPRT deficiency."
+        },
+        {
+          topic: "Vitamins",
+          stem: "Which vitamin is a required cofactor for gamma-carboxylation of clotting factors II, VII, IX, and X?",
+          options: ["Vitamin E", "Vitamin K", "Vitamin A", "Niacin"],
+          answer: 1,
+          explainRight: "Correct: Vitamin K activates clotting factors via gamma-carboxylation.",
+          explainWrong: "Incorrect: Vitamin K is required."
+        },
+        {
+          topic: "Buffers",
+          stem: "Which buffer system is quantitatively most important in extracellular fluid?",
+          options: ["Phosphate", "Bicarbonate / CO2", "Urate", "Lactate"],
+          answer: 1,
+          explainRight: "Correct: Open-system lung/kidney regulation makes bicarbonate primary.",
+          explainWrong: "Incorrect: Bicarbonate/CO2 is primary in ECF."
+        },
+        {
+          topic: "Molecular",
+          stem: "Which RNA polymerase transcribes mRNA precursors in eukaryotic nuclei?",
+          options: ["Pol I", "Pol II", "Pol III", "Telomerase"],
+          answer: 1,
+          explainRight: "Correct: RNA polymerase II transcribes pre-mRNA.",
+          explainWrong: "Incorrect: Pol II synthesizes mRNA precursors."
+        },
+        {
+          topic: "HMP Shunt",
+          stem: "Which pathway is the primary source of NADPH for reductive biosynthesis?",
+          options: ["Cori cycle", "Pentose phosphate pathway", "Beta-oxidation", "TCA cycle"],
+          answer: 1,
+          explainRight: "Correct: The oxidative HMP shunt generates NADPH.",
+          explainWrong: "Incorrect: Pentose phosphate pathway supplies NADPH."
+        },
+        {
+          topic: "Lipids",
+          stem: "Which drug class inhibits HMG-CoA reductase?",
+          options: ["Fibrates", "Statins", "Niacin", "Ezetimibe"],
+          answer: 1,
+          explainRight: "Correct: Statins competitively inhibit HMG-CoA reductase.",
+          explainWrong: "Incorrect: Statins target HMG-CoA reductase."
+        },
+        {
+          topic: "Amino Acids",
+          stem: "Maple syrup urine disease impairs metabolism of:",
+          options: ["Aromatic amino acids", "Branched-chain amino acids", "Acidic amino acids", "Basic amino acids"],
+          answer: 1,
+          explainRight: "Correct: Leucine, isoleucine, and valine ketoacids accumulate.",
+          explainWrong: "Incorrect: Branched-chain amino acids are affected."
+        },
+        {
+          topic: "Signaling",
+          stem: "Which second messengers are generated by phospholipase C cleavage of PIP2?",
+          options: ["cAMP", "IP3 and DAG", "cGMP", "NO"],
+          answer: 1,
+          explainRight: "Correct: PLC cleaves PIP2 into IP3 and DAG.",
+          explainWrong: "Incorrect: IP3 and DAG are produced."
+        },
+        {
+          topic: "Collagen",
+          stem: "Copper-transport defect impairing lysyl oxidase describes:",
+          options: ["Marfan syndrome", "Menkes disease", "Scurvy", "Alport syndrome"],
+          answer: 1,
+          explainRight: "Correct: Menkes disease impairs copper-dependent cross-linking.",
+          explainWrong: "Incorrect: Menkes disease is the copper defect."
+        },
+        {
+          topic: "Carbs",
+          stem: "Classic galactosemia is most commonly caused by deficiency of:",
+          options: ["Galactokinase", "GALT", "Lactase", "Sucrase"],
+          answer: 1,
+          explainRight: "Correct: Galactose-1-phosphate uridyltransferase (GALT) deficiency.",
+          explainWrong: "Incorrect: GALT deficiency causes classic galactosemia."
+        },
+        {
+          topic: "Heme",
+          stem: "Lead poisoning inhibits which two enzymes of heme synthesis?",
+          options: ["ALA synthase", "ALA dehydratase and ferrochelatase", "PBG deaminase", "Heme oxygenase"],
+          answer: 1,
+          explainRight: "Correct: Lead inhibits ALA dehydratase and ferrochelatase.",
+          explainWrong: "Incorrect: Both ALA dehydratase and ferrochelatase are inhibited."
+        },
+        {
+          topic: "Vitamins",
+          stem: "Megaloblastic anemia with elevated methylmalonic acid and neuropathy indicates:",
+          options: ["Folate deficiency", "Vitamin B12 deficiency", "Vitamin B6 deficiency", "Vitamin B2 deficiency"],
+          answer: 1,
+          explainRight: "Correct: B12 is required for methylmalonyl-CoA mutase.",
+          explainWrong: "Incorrect: Vitamin B12 deficiency causes MMA elevation."
+        },
+        {
+          topic: "DNA Repair",
+          stem: "Which DNA repair pathway removes bulky pyrimidine dimers caused by UV light?",
+          options: ["BER", "Nucleotide excision repair", "MMR", "NHEJ"],
+          answer: 1,
+          explainRight: "Correct: Nucleotide excision repair removes bulky UV lesions.",
+          explainWrong: "Incorrect: Nucleotide excision repair fixes UV dimers."
+        },
+        {
+          topic: "Lipids",
+          stem: "Which enzyme activates fatty acids to fatty acyl-CoA in the cytosol?",
+          options: ["CPT-I", "Acyl-CoA synthetase", "HMG-CoA lyase", "LPL"],
+          answer: 1,
+          explainRight: "Correct: Thiokinase / acyl-CoA synthetase activates fatty acids.",
+          explainWrong: "Incorrect: Acyl-CoA synthetase performs activation."
+        },
+        {
+          topic: "Fasting",
+          stem: "During prolonged fasting (>24-48 h), which organ primarily supplies glucose?",
+          options: ["Skeletal muscle", "Liver and kidney gluconeogenesis", "RBCs", "Adipose tissue"],
+          answer: 1,
+          explainRight: "Correct: Hepatic and renal gluconeogenesis sustain blood glucose.",
+          explainWrong: "Incorrect: Liver and kidney gluconeogenesis supply glucose."
+        },
+        {
+          topic: "RBC",
+          stem: "Heinz bodies and bite cells after oxidant drugs are associated with:",
+          options: ["PK deficiency", "G6PD deficiency", "Spectrin defect", "Band 3 defect"],
+          answer: 1,
+          explainRight: "Correct: G6PD deficiency lowers NADPH in RBCs.",
+          explainWrong: "Incorrect: G6PD deficiency causes oxidative hemolysis."
+        },
+        {
+          topic: "Nitrogen",
+          stem: "Which molecule transports ammonia safely from muscle to liver in the glucose-alanine cycle?",
+          options: ["Urea", "Alanine", "Creatinine", "Citrulline"],
+          answer: 1,
+          explainRight: "Correct: Alanine transports nitrogen to the liver.",
+          explainWrong: "Incorrect: Alanine carries nitrogen in this cycle."
+        },
+        {
+          topic: "RNA",
+          stem: "Which 5' mRNA modification protects transcripts from exonuclease degradation?",
+          options: ["Poly-A tail", "7-methylguanosine cap", "Intron", "Codon"],
+          answer: 1,
+          explainRight: "Correct: The 5' cap protects mRNA stability.",
+          explainWrong: "Incorrect: 7-methylguanosine cap protects the 5' end."
+        },
+        {
+          topic: "Insulin",
+          stem: "Insulin activates glycogen synthesis primarily via:",
+          options: ["Phosphorylation", "Dephosphorylation", "Proteolysis", "Ubiquitination"],
+          answer: 1,
+          explainRight: "Correct: Insulin promotes dephosphorylation/activation of glycogen synthase.",
+          explainWrong: "Incorrect: Dephosphorylation activates glycogen synthase."
+        }
+      ];
+
+      let currentBatch = 1;
+      let ALL_MCQS = [];
+      let state = { answers: {} };
+
+      function showError(msg) {
+        const c = document.getElementById("questionsContainer");
+        if (c) c.innerHTML = `<div class="q-card"><strong>Error:</strong> ${msg}</div>`;
+      }
+
+      window.addEventListener("error", function (e) {
+        showError(`${e.message} (Line ${e.lineno || "?"})`);
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          return parsed && parsed.answers ? parsed : { answers: {} };
+        } catch (e) {
+          return { answers: {} };
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function buildQuestionBank() {
+        const bank = [];
+        for (let b = 1; b <= TOTAL_BATCHES; b++) {
+          const start = (b - 1) * BATCH_SIZE + 1;
+          const end = Math.min(b * BATCH_SIZE, MAX_MCQS);
+          for (let id = start; id <= end; id++) {
+            const tpl = BIOCHEMISTRY_BANK[(id - 1) % BIOCHEMISTRY_BANK.length];
+            bank.push({
+              id,
+              batch: b,
+              subject: SUBJECT,
+              topic: tpl.topic,
+              question: `Q${id} (${SUBJECT}): ${tpl.stem}`,
+              options: tpl.options,
+              answer: tpl.answer,
+              explainRight: tpl.explainRight,
+              explainWrong: tpl.explainWrong
+            });
+          }
+        }
+        return bank;
+      }
+
+      function populateTopics() {
+        const select = document.getElementById("topicFilter");
+        const topics = Array.from(new Set(ALL_MCQS.map(q => q.topic))).sort();
+        topics.forEach(t => {
+          const o = document.createElement("option");
+          o.value = t;
+          o.textContent = t;
+          select.appendChild(o);
+        });
+      }
+
+      function getFiltered() {
+        const topic = document.getElementById("topicFilter").value;
+        const term = document.getElementById("searchInput").value.trim().toLowerCase();
+        return ALL_MCQS.filter(q => {
+          if (topic !== "ALL" && q.topic !== topic) return false;
+          if (term) {
+            const hay = (q.question + " " + q.options.join(" ") + " " + q.topic).toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+      }
+
+      function isFiltering() {
+        return document.getElementById("topicFilter").value !== "ALL" ||
+               document.getElementById("searchInput").value.trim() !== "";
+      }
+
+      function getView() {
+        const filtered = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / BATCH_SIZE));
+        if (currentBatch > totalPages) currentBatch = totalPages;
+        if (currentBatch < 1) currentBatch = 1;
+        const start = (currentBatch - 1) * BATCH_SIZE;
+        return { filtered, totalPages, items: filtered.slice(start, start + BATCH_SIZE) };
+      }
+
+      function updateStats(totalPages) {
+        const answers = state.answers;
+        const ids = Object.keys(answers);
+        let score = 0;
+        ids.forEach(id => {
+          const q = ALL_MCQS[Number(id) - 1];
+          if (q && answers[id] === q.answer) score++;
+        });
+        document.getElementById("statAnswered").textContent = `Answered: ${ids.length} / ${MAX_MCQS}`;
+        document.getElementById("statScore").textContent = `Score: ${score}`;
+        document.getElementById("statBatch").textContent = `Batch: ${currentBatch} / ${totalPages}`;
+      }
+
+      function renderBatchBar(totalPages) {
+        const bar = document.getElementById("batchBar");
+        bar.innerHTML = "";
+        for (let b = 1; b <= totalPages; b++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "batch-btn" + (b === currentBatch ? " active" : "");
+          btn.textContent = b;
+          btn.addEventListener("click", () => {
+            currentBatch = b;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          bar.appendChild(btn);
+        }
+      }
+
+      function renderQuestions(items) {
+        const c = document.getElementById("questionsContainer");
+        c.innerHTML = "";
+        if (!items.length) {
+          c.innerHTML = `<div class="q-card">No questions match your filter.</div>`;
+          return;
+        }
+        items.forEach(q => {
+          const picked = state.answers[q.id];
+          const answered = picked !== undefined;
+
+          const card = document.createElement("div");
+          card.className = "q-card";
+
+          const meta = document.createElement("div");
+          meta.className = "q-meta";
+          meta.innerHTML = `<span>${q.topic}</span><span>Batch ${q.batch}</span>`;
+          card.appendChild(meta);
+
+          const text = document.createElement("div");
+          text.className = "q-text";
+          text.textContent = q.question;
+          card.appendChild(text);
+
+          const opts = document.createElement("div");
+          opts.className = "opts";
+          const exp = document.createElement("div");
+          exp.className = "exp";
+
+          q.options.forEach((label, i) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt";
+            b.textContent = `${String.fromCharCode(65 + i)}. ${label}`;
+            if (answered) {
+              b.disabled = true;
+              if (i === q.answer) b.classList.add("correct");
+              else if (i === picked) b.classList.add("wrong");
+            }
+            b.addEventListener("click", () => answer(q.id, i));
+            opts.appendChild(b);
+          });
+          card.appendChild(opts);
+
+          if (answered) {
+            const ok = picked === q.answer;
+            exp.classList.add("show", ok ? "ok" : "bad");
+            exp.textContent = ok ? q.explainRight : q.explainWrong;
+          }
+          card.appendChild(exp);
+          c.appendChild(card);
+        });
+      }
+
+      function answer(id, idx) {
+        if (state.answers[id] !== undefined) return;
+        state.answers[id] = idx;
+        saveState();
+        render();
+      }
+
+      function render() {
+        const view = getView();
+        renderQuestions(view.items);
+        renderBatchBar(view.totalPages);
+        updateStats(view.totalPages);
+        document.getElementById("prevBtn").disabled = currentBatch <= 1;
+        document.getElementById("nextBtn").disabled = currentBatch >= view.totalPages;
+      }
+
+      function resetCurrentBatch() {
+        const view = getView();
+        view.items.forEach(q => { delete state.answers[q.id]; });
+        saveState();
+        render();
+      }
+
+      function resetAll() {
+        if (!confirm("Reset all progress?")) return;
+        state = { answers: {} };
+        saveState();
+        currentBatch = 1;
+        render();
+      }
+
+      function init() {
+        state = loadState();
+        ALL_MCQS = buildQuestionBank();
+        populateTopics();
+
+        document.getElementById("topicFilter").addEventListener("change", () => { currentBatch = 1; render(); });
+        document.getElementById("searchInput").addEventListener("input", () => { currentBatch = 1; render(); });
+        document.getElementById("resetBatchBtn").addEventListener("click", resetCurrentBatch);
+        document.getElementById("resetAllBtn").addEventListener("click", resetAll);
+        document.getElementById("prevBtn").addEventListener("click", () => {
+          currentBatch--; render(); window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        document.getElementById("nextBtn").addEventListener("click", () => {
+          currentBatch++; render(); window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        render();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
